@@ -536,8 +536,15 @@ async function enrichLead(data, payload, opts = {}) {
     const oppName = `${fullName} — ${ctx.pageLabel}`.slice(0, 200);
     if (web) {
       const patch = {};
-      if (/—\s*Homepage$/i.test(web.name || '') && !isHomepagePath(path)) patch.name = oppName;
+      // Always correct a wrong/stale name (workflow often hardcodes "— Homepage"
+      // and can overwrite the first rename after this function returns).
+      if (String(web.name || '').trim().toLowerCase() !== oppName.toLowerCase()) {
+        patch.name = oppName;
+      }
       if (!web.assignedTo) patch.assignedTo = OWNER_USER_ID;
+      if (ctx.pageLabel && String(web.source || '').trim() !== ctx.pageLabel.slice(0, 100)) {
+        patch.source = ctx.pageLabel.slice(0, 100);
+      }
       if (Object.keys(patch).length) {
         await ghl('PUT', `/opportunities/${web.id}`, patch);
         result.steps.push('opp-update');
@@ -570,6 +577,24 @@ async function enrichLead(data, payload, opts = {}) {
         result.steps.push('untag-homepage');
       }
     } catch (e) { console.warn('[ghl-enrich] untag:', e.message); }
+  }
+
+  // 7) Re-apply the opportunity name after the webhook has had another moment
+  //    to create/overwrite it as "— Homepage" (common on the shared Homepage Lead workflow).
+  if (deadline - Date.now() > 600 && fullName && ctx.pageLabel) {
+    try {
+      await sleep(400);
+      const r = await ghl('GET', `/opportunities/search?location_id=${LOCATION_ID}&contact_id=${contactId}`);
+      const web = (r.opportunities || []).find((o) => o.pipelineId === WEBSITE_PIPELINE_ID && (o.status === 'open' || !o.status));
+      const oppName = `${fullName} — ${ctx.pageLabel}`.slice(0, 200);
+      if (web && String(web.name || '').trim().toLowerCase() !== oppName.toLowerCase()) {
+        const patch = { name: oppName, source: ctx.pageLabel.slice(0, 100) };
+        if (!web.assignedTo) patch.assignedTo = OWNER_USER_ID;
+        await ghl('PUT', `/opportunities/${web.id}`, patch);
+        result.steps.push('opp-rename-retry');
+        result.opportunityId = web.id;
+      }
+    } catch (e) { console.warn('[ghl-enrich] opportunity retry:', e.message); }
   }
 
   result.ms = Date.now() - started;

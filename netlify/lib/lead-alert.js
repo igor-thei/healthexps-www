@@ -18,7 +18,7 @@
  * conversations/message.write (and conversations.write). Contacts/tasks scopes
  * alone are not enough — 401/403 is logged as conversations_scope_or_token.
  */
-const { answerLines, visitorNotes, extractLookingFor, isTestLead } = require('./ghl-enrich');
+const { answerLines, visitorNotes, extractLookingFor, extractZip, isTestLead } = require('./ghl-enrich');
 
 const LOCATION_ID = process.env.GHL_LOCATION_ID || 'RINM4TCnM4hN06UA1aK0';
 const ALERT_CONTACT_ID = process.env.GHL_ALERT_CONTACT_ID || 'CVRw8qHNJec4GhdFWpqh'; // Yahoska's own contact
@@ -66,15 +66,20 @@ function buildAlert(data, payload, info) {
   const answers = answerLines(data);
   const notes = visitorNotes(data);
   const looking = extractLookingFor(data);
+  const zip = extractZip(data);
+  const lookingLabel = looking || 'coverage not provided';
+  const zipLabel = zip || 'ZIP not provided';
+  const pageDisplay = pageUrl || page || 'page not provided';
   const subject = `NEW WEBSITE LEAD: ${name} (${label})`.slice(0, 200);
   const text = [
     `🔔 NEW WEBSITE LEAD — ${name}`,
     `Phone: ${data.phone || data.phone_number || '—'}`,
     `Email: ${data.email || '—'}`,
-    looking ? `Looking for: ${looking}` : null,
+    `Looking for: ${lookingLabel}`,
+    `ZIP: ${zipLabel}`,
     notes ? `Notes: ${notes}` : null,
     `Form: ${label}`,
-    `Page: ${pageUrl || page}`,
+    `Page: ${pageDisplay}`,
     `Time: ${when}`,
     '',
     'Answers:',
@@ -85,21 +90,27 @@ function buildAlert(data, payload, info) {
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px">
 <h2 style="color:#452068;margin:0 0 8px">🔔 New website lead: ${esc(name)}</h2>
 <p style="margin:0 0 12px"><b>Phone:</b> ${esc(data.phone || data.phone_number || '—')}<br>
-<b>Email:</b> ${esc(data.email || '—')}<br><b>Form:</b> ${esc(label)}<br>
-<b>Page:</b> ${esc(pageUrl || page)}<br><b>Time:</b> ${esc(when)}</p>
+<b>Email:</b> ${esc(data.email || '—')}<br>
+<b>Looking for:</b> ${esc(lookingLabel)}<br>
+<b>ZIP:</b> ${esc(zipLabel)}<br>
+<b>Form:</b> ${esc(label)}<br>
+<b>Page:</b> ${esc(pageDisplay)}<br><b>Time:</b> ${esc(when)}</p>
 <p style="margin:0 0 4px"><b>Answers</b></p><ul style="margin-top:0">${answers.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>
 ${link ? `<p><a href="${esc(link)}" style="background:#ff1090;color:#fff;padding:10px 16px;border-radius:20px;text-decoration:none;font-weight:bold">Open in GHL</a></p>` : ''}
 <p style="color:#888;font-size:12px">Automatic alert from the healthexps.com lead form. Nothing was sent to the lead. Yahoska and Katy also got a text.</p></div>`;
   const extra = answers
-    .filter((l) => !/^(First name|Last name|Name|Phone|Email|Looking for|Notes):/.test(l))
+    .filter((l) => !/^(First name|Last name|Name|Phone|Email|Looking for|Notes|ZIP):/.test(l))
     .map((l) => l.replace(/^[^:]+:\s*/, ''))
-    .filter((v) => v && v !== looking && v !== notes);
-  const recap = [looking, notes, extra.join(', ')].filter(Boolean);
+    .filter((v) => v && v !== looking && v !== notes && v !== zip && v !== zipLabel);
   const smsParts = [
     `New website lead: ${name}`,
     data.phone || data.phone_number || '',
     data.email || '',
-    ...(recap.length ? recap : [shortPage(page)]),
+    'Looking for: ' + lookingLabel,
+    'ZIP: ' + zipLabel,
+    'Page: ' + pageDisplay,
+    notes || '',
+    extra.join(', '),
   ].map((p) => String(p || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
   const sms = smsParts.join(' | ').slice(0, 480);
   return { subject, text, html, name, sms };

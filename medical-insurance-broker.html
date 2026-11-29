@@ -795,6 +795,10 @@ footer a{color:var(--purple);font-weight:600;}
           <label for="v4Email" class="form-label">Email Address</label>
           <input type="email" id="v4Email" name="email" class="form-input" placeholder="your@email.com" required autocomplete="email">
         </div>
+        <div class="form-field">
+          <label for="v4Zip" class="form-label">ZIP code</label>
+          <input type="text" id="v4Zip" name="postal_code" class="form-input" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="postal-code" placeholder="33101" required>
+        </div>
         <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-bottom:20px;">
           <input type="checkbox" id="v4Consent" name="consent" style="margin-top:4px;width:16px;height:16px;accent-color:#452068;flex-shrink:0;" required>
           <span class="form-fine">By submitting this form, you consent to be contacted by a licensed insurance agent via phone, email, or text regarding health insurance options. Your information is private and will never be sold. <a href="/privacy" style="font-weight:700;">Privacy Policy</a>.</span>
@@ -890,14 +894,21 @@ footer a{color:var(--purple);font-weight:600;}
     var last     = (document.getElementById('v4Last') || {}).value || '';
     var phone    = (document.getElementById('v4Phone') || {}).value || '';
     var email    = (document.getElementById('v4Email') || {}).value || '';
+    var zip      = (document.getElementById('v4Zip') || {}).value || '';
     var coverage = (document.getElementById('v4Coverage') || {}).value || '';
     var consent  = document.getElementById('v4Consent') && document.getElementById('v4Consent').checked;
 
     first = first.trim(); last = last.trim(); phone = phone.trim(); email = email.trim();
+    zip = String(zip).replace(/\D/g, '');
 
     if (!first || !last || !phone || !email || !coverage || !consent) {
       err.style.display = 'block';
       err.textContent = 'Please fill in all required fields.';
+      return;
+    }
+    if (!/^\d{5}$/.test(zip)) {
+      err.style.display = 'block';
+      err.textContent = 'Please enter a 5-digit ZIP code.';
       return;
     }
     btn.disabled = true;
@@ -915,6 +926,9 @@ footer a{color:var(--purple);font-weight:600;}
           email: email,
           coverage_type: coverage,
           looking_for: coverage,
+          postal_code: zip,
+          zip: zip,
+          zip_code: zip,
           source: 'Broker Miami Page',
           page: window.location.href,
           submitted_at: new Date().toISOString(),
