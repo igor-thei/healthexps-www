@@ -256,6 +256,28 @@ assert(!isSpanishLead ? false : crowded.indexOf("test-lead") < crowded.indexOf("
   assert(tl2Tags.includes("test-lead") && tl2Tags.includes("spanish") && tl2Tags.includes("website-lead"), "reserved tags are not sliced off: " + tl2Tags);
   assert.ok(tl2Tags.length <= 15);
 
+  // Broker Miami (and any non-home page): always rename a stale "— Homepage" opp,
+  // including on a second submit, and set opportunity source to the real page label.
+  const brCalls = [];
+  global.fetch = async (url, init) => {
+    const u = String(url); const m = init.method; const body = init.body ? JSON.parse(init.body) : null;
+    brCalls.push({ m, u, body });
+    const ok = (o) => ({ ok: true, status: 200, text: async () => JSON.stringify(o) });
+    if (u.includes("/contacts/search/duplicate")) return ok({ contact: { id: "C14", dateAdded: "2026-11-23T22:27:37.117Z", assignedTo: "UlTM7S5uLDmQhXQ5zzfN" } });
+    if (u.includes("/opportunities/search")) return ok({ opportunities: [{ id: "O14", name: "Elsa Ibarra — Homepage", pipelineId: "iziaGFnVZle64waSZJff", status: "open", assignedTo: "UlTM7S5uLDmQhXQ5zzfN", source: "Homepage" }] });
+    if (m === "GET" && u.endsWith("/contacts/C14")) return ok({ contact: { id: "C14", tags: ["website-lead", "english", "web:medical-insurance-broker"] } });
+    return ok({});
+  };
+  const br = await enrichLead(
+    { first_name: "Elsa", last_name: "Ibarra", phone: "7026283803", email: "elsa@example.com", coverage_type: "Not sure — help me compare", source: "Broker Miami Page" },
+    { phone: "7026283803", page: "https://www.healthexps.com/medical-insurance-broker/#lead-form", page_path: "/medical-insurance-broker/", submitted_at: new Date().toISOString() },
+    { pollMs: [0] }
+  );
+  assert(br.steps.includes("opp-update"), "broker lead must rename Homepage opp: " + br.steps);
+  const brOpp = brCalls.find((c) => c.m === "PUT" && c.u.includes("/opportunities/O14"));
+  assert.strictEqual(brOpp.body.name, "Elsa Ibarra — Broker Miami Page");
+  assert.strictEqual(brOpp.body.source, "Broker Miami Page");
+
   console.log("test-ghl-enrich: ok");
 })().catch((e) => { console.error(e); process.exit(1); });
 

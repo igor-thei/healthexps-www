@@ -10,8 +10,11 @@ assert(/Health system: Lee Health/.test(a.text) && /ZIP: 33901/.test(a.text) && 
 (async () => {
   assert.strictEqual(
     a.sms,
-    "New website lead: Mary Rivera | 2395550100 | lead@example.com | Lee Health, Wellcare, 33901"
+    "New website lead: Mary Rivera | 2395550100 | lead@example.com | Looking for: coverage not provided | ZIP: 33901 | Page: https://www.healthexps.com/blog/x/ | Lee Health, Wellcare"
   );
+  assert(/Looking for: coverage not provided/.test(a.text));
+  assert(/ZIP: 33901/.test(a.text));
+  assert(/Page: https:\/\/www\.healthexps\.com\/blog\/x\//.test(a.text));
   const contactSms = buildAlert(
     {
       first_name: "Stacy",
@@ -29,9 +32,39 @@ assert(/Health system: Lee Health/.test(a.text) && /ZIP: 33901/.test(a.text) && 
   assert(/Please call about my plan change/.test(contactSms.sms), contactSms.sms);
   assert(/Medicare — Advantage/.test(contactSms.sms), contactSms.sms);
   assert(/stacy@example.com/.test(contactSms.sms), contactSms.sms);
+  assert(/Looking for: Medicare — Advantage/.test(contactSms.sms), contactSms.sms);
+  assert(/ZIP: ZIP not provided/.test(contactSms.sms), contactSms.sms);
+  assert(/Page: https:\/\/www\.healthexps\.com\/contact\//.test(contactSms.sms), contactSms.sms);
   assert(!/Form page:/.test(contactSms.sms), "SMS must not include the Form page stamp");
   assert(/Notes: Please call about my plan change/.test(contactSms.text));
   assert(!/Form page:/.test(contactSms.text.split("Answers:")[0]));
+  const brokerSms = buildAlert(
+    {
+      first_name: "Elsa",
+      last_name: "Ibarra",
+      phone: "7026283803",
+      email: "elsaibarra06@gmail.com",
+      coverage_type: "Not sure — help me compare",
+      looking_for: "Not sure — help me compare",
+      postal_code: "89101",
+      source: "Broker Miami Page",
+    },
+    { page_path: "/medical-insurance-broker/", page: "https://www.healthexps.com/medical-insurance-broker/#lead-form", submitted_at: "2026-11-29T21:34:24Z" },
+    { contactId: "LEAD-BROKER", pageLabel: "Broker Miami Page" }
+  );
+  assert(/Looking for: Not sure — help me compare/.test(brokerSms.sms), brokerSms.sms);
+  assert(/ZIP: 89101/.test(brokerSms.sms), brokerSms.sms);
+  assert(/Page: https:\/\/www\.healthexps\.com\/medical-insurance-broker\/#lead-form/.test(brokerSms.sms), brokerSms.sms);
+  assert(/Broker Miami Page/.test(brokerSms.text), brokerSms.text);
+  const blank = buildAlert(
+    { first_name: "A", last_name: "B", phone: "3055550100" },
+    { page_path: "", page: "", submitted_at: "2026-11-29T21:34:24Z" },
+    { pageLabel: "" }
+  );
+  assert(/Looking for: coverage not provided/.test(blank.sms), blank.sms);
+  assert(/ZIP: ZIP not provided/.test(blank.sms), blank.sms);
+  assert(/Page: page not provided/.test(blank.sms) || /Page: \(unknown page\)/.test(blank.sms), blank.sms);
+
   delete process.env.GHL_API_TOKEN;
   assert.deepStrictEqual(await sendLeadAlert(data, payload, {}), { email: "disabled", sms: { all: "skip:no_token" } });
   process.env.GHL_API_TOKEN = "t";

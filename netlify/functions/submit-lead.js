@@ -11,7 +11,7 @@
  * retry; legitimate failures still return 4xx/5xx.
  */
 
-const { enrichLead, pageLabel: labelForPage, blogInfo, blogTags } = require('../lib/ghl-enrich');
+const { enrichLead, pageLabel: labelForPage, blogInfo, blogTags, extractZip } = require('../lib/ghl-enrich');
 const { sendLeadAlert, isTestLead } = require('../lib/lead-alert');
 
 const GHL_BASE =
@@ -435,6 +435,13 @@ function buildForwardPayload(data) {
     out.looking_for = looking;
     if (!String(out.reason || '').trim()) out.reason = looking;
     if (!String(out.contact_reason || '').trim()) out.contact_reason = looking;
+  }
+  const zip = extractZip(data) || extractZip(out);
+  if (zip) {
+    out.postal_code = zip;
+    out.zip = zip;
+    out.zip_code = zip;
+    out.postalCode = zip;
   }
 
   // Inbound-webhook Create/Update Contact maps either snake_case

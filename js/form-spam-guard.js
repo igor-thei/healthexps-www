@@ -48,6 +48,34 @@
     return '';
   }
 
+  var ZIP_KEYS = ['zip_code', 'zip', 'zipcode', 'postal_code', 'postalCode'];
+
+  function extractZip(fields) {
+    for (var i = 0; i < ZIP_KEYS.length; i++) {
+      var raw = String((fields && fields[ZIP_KEYS[i]]) || '');
+      var m = raw.match(/\b(\d{5})\b/);
+      if (m) return m[1];
+    }
+    return '';
+  }
+
+  /** Consistent field names so GHL + staff alerts can always read coverage and ZIP. */
+  function applyLeadAliases(out) {
+    out = out || {};
+    var looking = extractLookingFor(out);
+    if (looking) {
+      if (!String(out.coverage_type || '').trim()) out.coverage_type = looking;
+      if (!String(out.looking_for || '').trim()) out.looking_for = looking;
+    }
+    var zip = extractZip(out);
+    if (zip) {
+      out.postal_code = zip;
+      out.zip = zip;
+      out.zip_code = zip;
+    }
+    return out;
+  }
+
   function formHasLookingForField(fields) {
     if (!fields) return false;
     for (var i = 0; i < LOOKING_FOR_KEYS.length; i++) {
@@ -292,7 +320,7 @@
       out.source = 'Form: ' + (out.page_path || attr.page_path);
     }
     if (!out.submitted_at) out.submitted_at = new Date().toISOString();
-    return out;
+    return applyLeadAliases(out);
   }
 
   function markLeadEvent() {
@@ -664,5 +692,7 @@
     isValidUsPhone: isValidUsPhone,
     normalizePhone: normalizePhone,
     extractLookingFor: extractLookingFor,
+    extractZip: extractZip,
+    applyLeadAliases: applyLeadAliases,
   };
 })(typeof window !== 'undefined' ? window : this);
