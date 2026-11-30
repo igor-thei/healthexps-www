@@ -7,8 +7,8 @@
 <link rel="icon" href="/favicon.ico" type="image/x-icon">
 <link rel="stylesheet" href="/css/global.css">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IRMAA Calculator 2026 | Health Experts</title>
-<meta name="description" content="Calculate your 2026 Medicare IRMAA surcharge based on your income. Estimate your Part B and Part D premium. Bilingual brokers in Miami help you for free.">
+<title>IRMAA Calculator 2027 &amp; 2026 | Health Experts</title>
+<meta name="description" content="Estimate your 2027 or 2026 Medicare IRMAA for Part B and Part D. In 2027 it starts above $112,000 single or $224,000 married filing jointly (CMS).">
 <link rel="canonical" href="https://www.healthexps.com/irmaa-calculator/">
 
 <!-- Google tag (gtag.js) -->
@@ -35,7 +35,7 @@
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.healthexps.com"},
     {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://www.healthexps.com/resources"},
-    {"@type": "ListItem", "position": 3, "name": "IRMAA Calculator 2026", "item": "https://www.healthexps.com/irmaa-calculator"}
+    {"@type": "ListItem", "position": 3, "name": "IRMAA Calculator 2027 & 2026", "item": "https://www.healthexps.com/irmaa-calculator"}
   ]
 }
 </script>
@@ -44,7 +44,7 @@
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "IRMAA Calculator 2026",
+  "name": "IRMAA Calculator 2027 & 2026",
   "url": "https://www.healthexps.com/irmaa-calculator",
   "inLanguage": "en",
   "isPartOf": {"@type": "WebSite", "url": "https://www.healthexps.com"}
@@ -62,7 +62,7 @@
    "name": "How long does IRMAA last?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "IRMAA isn’t a permanent penalty. Social Security decides it one year at a time, using your tax return from 2 years earlier. For 2026, that’s generally your 2024 return. If a later return shows income at or below that year’s limit (for 2026: $109,000 individual or $218,000 married filing jointly), you don’t pay IRMAA that year. Had a life-changing event? If your income went down because of marriage, divorce, the death of a spouse, stopping or cutting back work, losing a pension or income-producing property, or an employer settlement, you can ask Social Security for a new decision with Form SSA-44. You’ll need proof of the event and of the lower income. You don’t have to file an appeal for this."
+    "text": "IRMAA isn’t a permanent penalty. Social Security decides it one year at a time, using your tax return from 2 years earlier. For 2027, that’s generally your 2025 return. For 2026, it’s generally your 2024 return. If a later return shows income at or below that year’s limit (for 2027: $112,000 individual or $224,000 married filing jointly; for 2026: $109,000 or $218,000), you don’t pay IRMAA that year. Had a life-changing event? If your income went down because of marriage, divorce, the death of a spouse, stopping or cutting back work, losing a pension or income-producing property, or an employer settlement, you can ask Social Security for a new decision with Form SSA-44. You’ll need proof of the event and of the lower income. You don’t have to file an appeal for this."
    }
   }
  ]
@@ -358,6 +358,17 @@ img { max-width: 100%; height: auto; }
   font-weight: 700;
 }
 
+/* Premium year chips — same style, side by side */
+.year-chips {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.year-chips .filing-chip {
+  flex: 1;
+  text-align: center;
+}
+
 /* Calculate button */
 .calc-btn-primary {
   width: 100%;
@@ -576,9 +587,9 @@ img { max-width: 100%; height: auto; }
 
   <!-- ===== HERO ===== -->
   <div class="irmaa-hero">
-    <div class="irmaa-hero-pill" id="hero-tag">Free Tool &middot; 2026</div>
-    <h1 id="hero-title">2026 IRMAA Calculator</h1>
-    <p class="irmaa-hero-sub" id="hero-sub">Estimate your 2026 Part B and Part D surcharge from your 2024 tax return. Social Security bills the official amount &mdash; this is not a quote.</p>
+    <div class="irmaa-hero-pill" id="hero-tag">Free Tool &middot; 2027</div>
+    <h1 id="hero-title">2027 &amp; 2026 IRMAA Calculator</h1>
+    <p class="irmaa-hero-sub" id="hero-sub">Estimate your 2027 Part B and Part D surcharge from your 2025 tax return. Social Security bills the official amount &mdash; this is not a quote.</p>
     <a href="/medicare-irmaa-penalties#what-is-irmaa" class="irmaa-hero-link" id="hero-link">New to IRMAA? See what it means &rarr;</a>
     <!-- Lead CTA (one button): jumps to the inline lead form below, which fires generate_lead on submit. -->
     <div id="irmaa-hero-cta" style="margin-top:16px"><a href="#irmaa-lead-cta" style="display:inline-block;background:#452068;color:#ffffff;padding:8px 18px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;" onclick="if(typeof gtag==='function')gtag('event','contact_click',{page:location.pathname,position:'hero',target:'irmaa_lead_form'})"><span class="irmaa-en">Request your free plan review &rarr;</span><span class="irmaa-es" style="display:none">Pide tu revisión gratis del plan &rarr;</span></a></div>
@@ -592,14 +603,20 @@ img { max-width: 100%; height: auto; }
       <div class="irmaa-warning">
         <div class="irmaa-warning-icon">!</div>
         <div class="irmaa-warning-text" id="income-note">
-          Medicare uses your tax return from <strong style="color:#241a30">2 years ago</strong>. For 2026, that means your <strong style="color:#241a30">2024 MAGI</strong> (modified adjusted gross income).
+          Medicare uses your tax return from <strong style="color:#241a30">2 years ago</strong>. For 2027, that means your <strong style="color:#241a30">2025 MAGI</strong> (modified adjusted gross income).
         </div>
       </div>
 
       <!-- Calculator card -->
       <div class="calc-card">
 
-        <label class="calc-label" id="lbl-income">2024 Modified Adjusted Gross Income (MAGI)</label>
+        <label class="calc-label" id="lbl-year">Medicare premium year</label>
+        <div class="year-chips">
+          <div id="btn-year-2027" class="filing-chip active" onclick="setYear(2027)">2027</div>
+          <div id="btn-year-2026" class="filing-chip" onclick="setYear(2026)">2026</div>
+        </div>
+
+        <label class="calc-label" id="lbl-income">2025 Modified Adjusted Gross Income (MAGI)</label>
         <input type="number" id="input-income" class="calc-input" placeholder="e.g. 150000" onkeydown="if(event.key==='Enter')calculate()">
 
         <label class="calc-label" id="lbl-filing" style="margin-bottom:8px">Tax filing status</label>
@@ -620,7 +637,7 @@ img { max-width: 100%; height: auto; }
         <input type="number" id="input-partd" class="calc-input" style="margin-bottom:22px" placeholder="e.g. 35" onkeydown="if(event.key==='Enter')calculate()">
 
         <button id="btn-calc" class="calc-btn-primary" onclick="calculate()">Estimate my IRMAA &rarr;</button>
-        <p id="calc-source" style="font-size:14.5px;color:#5a5068;margin-top:14px;line-height:1.55">Source: CMS 2026 Medicare costs (publication 11579). Thresholds use 2024 MAGI.</p>
+        <p id="calc-source" style="font-size:14.5px;color:#5a5068;margin-top:14px;line-height:1.55">Source: CMS 2027 Medicare Parts A &amp; B Premiums and Deductibles (fact sheet, November 17, 2026). Thresholds use 2025 MAGI.</p>
 
       </div>
 
@@ -704,16 +721,16 @@ img { max-width: 100%; height: auto; }
       <div id="irmaa-faq" style="margin-top:40px">
         <div class="irmaa-en">
           <h2 style="font-family:Poppins,sans-serif;font-size:24px;font-weight:700;color:#241a30;margin:0 0 14px">How long does IRMAA last?</h2>
-          <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">IRMAA isn&#8217;t a permanent penalty. Social Security decides it one year at a time, using your tax return from 2 years earlier. For 2026, that&#8217;s generally your 2024 return. If a later return shows income at or below that year&#8217;s limit (for 2026: $109,000 individual or $218,000 married filing jointly), you don&#8217;t pay IRMAA that year.</p>
+          <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">IRMAA isn&#8217;t a permanent penalty. Social Security decides it one year at a time, using your tax return from 2 years earlier. For 2027, that&#8217;s generally your 2025 return. For 2026, it&#8217;s generally your 2024 return. If a later return shows income at or below that year&#8217;s limit (for 2027: $112,000 individual or $224,000 married filing jointly; for 2026: $109,000 or $218,000), you don&#8217;t pay IRMAA that year.</p>
           <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">Had a life-changing event? If your income went down because of marriage, divorce, the death of a spouse, stopping or cutting back work, losing a pension or income-producing property, or an employer settlement, you can ask Social Security for a new decision with Form SSA-44. You&#8217;ll need proof of the event and of the lower income. You don&#8217;t have to file an appeal for this.</p>
           <p style="font-size:16px;margin:0 0 10px"><a href="https://www.ssa.gov/medicare/lower-irmaa" target="_blank" rel="noopener" style="color:#452068;font-weight:700;text-decoration:underline">Request a lower IRMAA (Social Security)</a> &middot; <a href="/medicare-irmaa-penalties#how-to-appeal" style="color:#452068;font-weight:700;text-decoration:underline">Our IRMAA guide &#8594;</a></p>
           <p style="font-size:14.5px;color:#5a5068;line-height:1.55;margin:0">Source: Social Security, &#8220;Premiums: Rules for Higher-Income Beneficiaries&#8221; and Form SSA-44.</p>
         </div>
         <div class="irmaa-es" style="display:none">
           <h2 style="font-family:Poppins,sans-serif;font-size:24px;font-weight:700;color:#241a30;margin:0 0 14px">¿Cuánto dura el IRMAA?</h2>
-          <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">El IRMAA no es una multa permanente. El Seguro Social lo decide año por año, con su declaración de impuestos de 2 años antes. Para 2026, normalmente es su declaración de 2024. Si una declaración posterior muestra ingresos iguales o menores al límite de ese año (para 2026: $109,000 individual o $218,000 casados que declaran juntos), no paga IRMAA ese año.</p>
-          <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">¿Tuvo un cambio importante en su vida? Si sus ingresos bajaron por matrimonio, divorcio, fallecimiento del cónyuge, dejar de trabajar o trabajar menos, pérdida de una pensión o de una propiedad que le daba ingresos, o un pago de acuerdo de un empleador, puede pedirle al Seguro Social una nueva decisión con el Formulario SSA-44 (en inglés; para ayuda en español llame al 1-800-772-1213 y oprima 7). Necesitará pruebas del evento y de los ingresos más bajos. Para esto no tiene que presentar una apelación.</p>
-          <p style="font-size:16px;margin:0 0 10px"><a href="https://www.ssa.gov/es/medicare/lower-irmaa" target="_blank" rel="noopener" style="color:#452068;font-weight:700;text-decoration:underline">Solicite reducir su IRMAA (Seguro Social)</a> &middot; <a href="/es/irmaa-penalidades-medicare/#how-to-appeal" style="color:#452068;font-weight:700;text-decoration:underline">Nuestra guía de IRMAA &#8594;</a></p>
+          <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">El IRMAA no es una multa permanente. El Seguro Social lo decide año por año, con tu declaración de impuestos de 2 años antes. Para 2027, normalmente es tu declaración de 2025. Para 2026, es tu declaración de 2024. Si una declaración posterior muestra ingresos iguales o menores al límite de ese año (para 2027: $112,000 individual o $224,000 casados que declaran juntos; para 2026: $109,000 o $218,000), no pagas IRMAA ese año.</p>
+          <p style="font-size:16.5px;color:#3a2f47;line-height:1.7;margin:0 0 12px">¿Tuviste un cambio importante en tu vida? Si tus ingresos bajaron por matrimonio, divorcio, fallecimiento del cónyuge, dejar de trabajar o trabajar menos, pérdida de una pensión o de una propiedad que te daba ingresos, o un pago de acuerdo de un empleador, puedes pedirle al Seguro Social una nueva decisión con el Formulario SSA-44 (en inglés; para ayuda en español llama al 1-800-772-1213 y oprime 7). Necesitarás pruebas del evento y de los ingresos más bajos. Para esto no tienes que presentar una apelación.</p>
+          <p style="font-size:16px;margin:0 0 10px"><a href="https://www.ssa.gov/es/medicare/lower-irmaa" target="_blank" rel="noopener" style="color:#452068;font-weight:700;text-decoration:underline">Solicita reducir tu IRMAA (Seguro Social)</a> &middot; <a href="/es/irmaa-penalidades-medicare/#how-to-appeal" style="color:#452068;font-weight:700;text-decoration:underline">Nuestra guía de IRMAA &#8594;</a></p>
           <p style="font-size:14.5px;color:#5a5068;line-height:1.55;margin:0">Fuente: Seguro Social, &#8220;Primas de Medicare: reglas para beneficiarios con ingresos altos&#8221; y Formulario SSA-44.</p>
         </div>
       </div>
@@ -844,68 +861,151 @@ img { max-width: 100%; height: auto; }
 // ── IRMAA Calculator Logic ────────────────────────────────────────────────────
 var currentFiling = 'single';
 var currentLang = 'en';
+var currentYear = 2027;
 
+// Part B amounts are the IRMAA surcharge only; add the year's standard Part B for the total billed.
+// Top non-statutory tier is “less than $500,000 / $750,000”; $500,000 / $750,000 jumps to the top tier.
+//
 // 2026 IRMAA (based on 2024 MAGI). Source: CMS “2026 Medicare costs” (pub. 11579).
-// Part B amounts are the IRMAA surcharge only; add STANDARD_PART_B for the total billed.
-// Tier 5 is “less than $500,000 / $750,000”; $500,000 / $750,000 jumps to the top tier.
-var BRACKETS = {
-  single: [
-    { max: 109000,     partB: 0,      partD: 0 },
-    { max: 137000,     partB: 81.20,  partD: 14.50 },
-    { max: 171000,     partB: 202.90, partD: 37.50 },
-    { max: 205000,     partB: 324.60, partD: 60.40 },
-    { max: 499999.99,  partB: 446.30, partD: 83.30 },
-    { max: Infinity,   partB: 487.00, partD: 91.00 }
-  ],
-  joint: [
-    { max: 218000,     partB: 0,      partD: 0 },
-    { max: 274000,     partB: 81.20,  partD: 14.50 },
-    { max: 342000,     partB: 202.90, partD: 37.50 },
-    { max: 410000,     partB: 324.60, partD: 60.40 },
-    { max: 749999.99,  partB: 446.30, partD: 83.30 },
-    { max: Infinity,   partB: 487.00, partD: 91.00 }
-  ],
-  mfs: [
-    { max: 109000,     partB: 0,      partD: 0 },
-    { max: 390999.99,  partB: 446.30, partD: 83.30 },
-    { max: Infinity,   partB: 487.00, partD: 91.00 }
-  ]
+// 2027 IRMAA (based on 2025 MAGI). Source: CMS “2027 Medicare Parts A & B Premiums and Deductibles”
+// fact sheet, November 17, 2026. https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles
+var RATES = {
+  2026: {
+    standardPartB: 202.90,
+    brackets: {
+      single: [
+        { max: 109000,     partB: 0,      partD: 0 },
+        { max: 137000,     partB: 81.20,  partD: 14.50 },
+        { max: 171000,     partB: 202.90, partD: 37.50 },
+        { max: 205000,     partB: 324.60, partD: 60.40 },
+        { max: 499999.99,  partB: 446.30, partD: 83.30 },
+        { max: Infinity,   partB: 487.00, partD: 91.00 }
+      ],
+      joint: [
+        { max: 218000,     partB: 0,      partD: 0 },
+        { max: 274000,     partB: 81.20,  partD: 14.50 },
+        { max: 342000,     partB: 202.90, partD: 37.50 },
+        { max: 410000,     partB: 324.60, partD: 60.40 },
+        { max: 749999.99,  partB: 446.30, partD: 83.30 },
+        { max: Infinity,   partB: 487.00, partD: 91.00 }
+      ],
+      mfs: [
+        { max: 109000,     partB: 0,      partD: 0 },
+        { max: 390999.99,  partB: 446.30, partD: 83.30 },
+        { max: Infinity,   partB: 487.00, partD: 91.00 }
+      ]
+    }
+  },
+  2027: {
+    standardPartB: 209.40,
+    brackets: {
+      single: [
+        { max: 112000,     partB: 0,      partD: 0 },
+        { max: 141000,     partB: 83.70,  partD: 15.40 },
+        { max: 177000,     partB: 209.40, partD: 39.70 },
+        { max: 212000,     partB: 335.00, partD: 64.00 },
+        { max: 499999.99,  partB: 460.60, partD: 88.30 },
+        { max: Infinity,   partB: 502.40, partD: 96.40 }
+      ],
+      joint: [
+        { max: 224000,     partB: 0,      partD: 0 },
+        { max: 282000,     partB: 83.70,  partD: 15.40 },
+        { max: 354000,     partB: 209.40, partD: 39.70 },
+        { max: 424000,     partB: 335.00, partD: 64.00 },
+        { max: 749999.99,  partB: 460.60, partD: 88.30 },
+        { max: Infinity,   partB: 502.40, partD: 96.40 }
+      ],
+      mfs: [
+        { max: 112000,     partB: 0,      partD: 0 },
+        { max: 387999.99,  partB: 460.60, partD: 88.30 },
+        { max: Infinity,   partB: 502.40, partD: 96.40 }
+      ]
+    }
+  }
 };
 
-var STANDARD_PART_B = 202.90;
+var PAGE_META = {
+  en: {
+    title: 'IRMAA Calculator 2027 & 2026 | Health Experts',
+    description: 'Estimate your 2027 or 2026 Medicare IRMAA for Part B and Part D. In 2027 it starts above $112,000 single or $224,000 married filing jointly (CMS).'
+  },
+  es: {
+    title: 'Calculadora IRMAA 2027 y 2026 | Health Experts',
+    description: 'Calcula tu recargo IRMAA de Medicare 2027 o 2026 (Parte B y D). En 2027 empieza por encima de $112,000 individual o $224,000 casados juntos (CMS).'
+  }
+};
 
 var UI = {
   en: {
-    heroTitle: '2026 IRMAA Calculator',
-    heroSub: 'Estimate your 2026 Part B and Part D surcharge from your 2024 tax return. Social Security bills the official amount — this is not a quote.',
+    heroTitle: '2027 & 2026 IRMAA Calculator',
     heroLink: 'New to IRMAA? See what it means →',
-    incomeNote: 'Medicare uses your tax return from <strong style="color:#241a30">2 years ago</strong>. For 2026, that means your <strong style="color:#241a30">2024 MAGI</strong> (modified adjusted gross income).',
-    lblIncome: '2024 Modified Adjusted Gross Income (MAGI)',
+    lblYear: 'Medicare premium year',
     lblFiling: 'Tax filing status',
     lblSingle: 'Single',
     lblJoint: 'Married, filing jointly',
     lblMfs: 'Married, filing separately',
-    mfsNote: 'If you lived with your spouse during the year, income above $109,000 jumps to the $649.20 Part B tier. There is no gradual bracket.',
     lblPartd: 'Your Part D plan monthly premium (optional)',
     btnCalc: 'Estimate my IRMAA →',
-    heroHref: '/medicare-irmaa-penalties#what-is-irmaa',
-    source: 'Source: CMS 2026 Medicare costs (publication 11579). Thresholds use 2024 MAGI.'
+    heroHref: '/medicare-irmaa-penalties#what-is-irmaa'
   },
   es: {
-    heroTitle: 'Calculadora IRMAA 2026',
-    heroSub: 'Estime el recargo de Parte B y D de 2026 con su declaración de 2024. Social Security cobra el monto oficial — esto no es una cotización.',
-    heroLink: '¿Qué es IRMAA? Vea la guía →',
-    incomeNote: 'Medicare usa su declaración de impuestos de <strong style="color:#241a30">hace 2 años</strong>. Para 2026, eso es su <strong style="color:#241a30">MAGI de 2024</strong> (ingreso bruto ajustado modificado).',
-    lblIncome: 'Ingreso bruto ajustado modificado (MAGI) de 2024',
+    heroTitle: 'Calculadora IRMAA 2027 y 2026',
+    heroLink: '¿Qué es IRMAA? Ve la guía →',
+    lblYear: 'Año de la prima de Medicare',
     lblFiling: 'Estado civil en la declaración',
     lblSingle: 'Soltero/a',
     lblJoint: 'Casado/a, declaración conjunta',
     lblMfs: 'Casado/a, declaración por separado',
-    mfsNote: 'Si vivió con su cónyuge durante el año, un ingreso mayor a $109,000 salta al tramo de Parte B de $649.20. No hay tramo gradual.',
-    lblPartd: 'Prima mensual de su plan Parte D (opcional)',
+    lblPartd: 'Prima mensual de tu plan Parte D (opcional)',
     btnCalc: 'Estimar mi IRMAA →',
-    heroHref: '/es/irmaa-penalidades-medicare/#what-is-irmaa',
-    source: 'Fuente: Costos de Medicare 2026 de CMS (publicación 11579). Los umbrales usan el MAGI de 2024.'
+    heroHref: '/es/irmaa-penalidades-medicare/#what-is-irmaa'
+  }
+};
+
+var YEAR_UI = {
+  2026: {
+    en: {
+      heroTag: 'Free Tool · 2026',
+      heroSub: 'Estimate your 2026 Part B and Part D surcharge from your 2024 tax return. Social Security bills the official amount — this is not a quote.',
+      incomeNote: 'Medicare uses your tax return from <strong style="color:#241a30">2 years ago</strong>. For 2026, that means your <strong style="color:#241a30">2024 MAGI</strong> (modified adjusted gross income).',
+      lblIncome: '2024 Modified Adjusted Gross Income (MAGI)',
+      mfsNote: 'If you lived with your spouse during the year, income above $109,000 jumps to the $649.20 Part B tier. There is no gradual bracket.',
+      source: 'Source: CMS 2026 Medicare costs (publication 11579). Thresholds use 2024 MAGI.',
+      discLabel: 'Estimates from CMS 2026 figures (publication 11579). Social Security determines the official amount. Contact Medicare.gov or 1-800-MEDICARE for official information.',
+      errLabel: 'Please enter your 2024 annual MAGI.'
+    },
+    es: {
+      heroTag: 'Herramienta gratis · 2026',
+      heroSub: 'Calcula tu recargo de Parte B y D de 2026 con tu declaración de 2024. El Seguro Social cobra el monto oficial — esto no es una cotización.',
+      incomeNote: 'Medicare usa tu declaración de impuestos de <strong style="color:#241a30">hace 2 años</strong>. Para 2026, eso es tu <strong style="color:#241a30">MAGI de 2024</strong> (ingreso bruto ajustado modificado).',
+      lblIncome: 'Ingreso bruto ajustado modificado (MAGI) de 2024',
+      mfsNote: 'Si viviste con tu cónyuge durante el año, un ingreso mayor a $109,000 salta al tramo de Parte B de $649.20. No hay tramo gradual.',
+      source: 'Fuente: Costos de Medicare 2026 de CMS (publicación 11579). Los umbrales usan el MAGI de 2024.',
+      discLabel: 'Estimaciones según cifras CMS 2026 (publicación 11579). El Seguro Social determina el monto oficial. Consulta Medicare.gov o 1-800-MEDICARE.',
+      errLabel: 'Por favor ingresa tu MAGI anual de 2024.'
+    }
+  },
+  2027: {
+    en: {
+      heroTag: 'Free Tool · 2027',
+      heroSub: 'Estimate your 2027 Part B and Part D surcharge from your 2025 tax return. Social Security bills the official amount — this is not a quote.',
+      incomeNote: 'Medicare uses your tax return from <strong style="color:#241a30">2 years ago</strong>. For 2027, that means your <strong style="color:#241a30">2025 MAGI</strong> (modified adjusted gross income).',
+      lblIncome: '2025 Modified Adjusted Gross Income (MAGI)',
+      mfsNote: 'If you lived with your spouse during the year, income above $112,000 jumps to the $670.00 Part B tier. There is no gradual bracket.',
+      source: 'Source: CMS 2027 Medicare Parts A & B Premiums and Deductibles (fact sheet, November 17, 2026). Thresholds use 2025 MAGI.',
+      discLabel: 'Estimates from the CMS 2027 Medicare Parts A & B Premiums and Deductibles fact sheet (November 17, 2026). Social Security determines the official amount. Contact Medicare.gov or 1-800-MEDICARE for official information.',
+      errLabel: 'Please enter your 2025 annual MAGI.'
+    },
+    es: {
+      heroTag: 'Herramienta gratis · 2027',
+      heroSub: 'Calcula tu recargo de Parte B y D de 2027 con tu declaración de 2025. El Seguro Social cobra el monto oficial — esto no es una cotización.',
+      incomeNote: 'Medicare usa tu declaración de impuestos de <strong style="color:#241a30">hace 2 años</strong>. Para 2027, eso es tu <strong style="color:#241a30">MAGI de 2025</strong> (ingreso bruto ajustado modificado).',
+      lblIncome: 'Ingreso bruto ajustado modificado (MAGI) de 2025',
+      mfsNote: 'Si viviste con tu cónyuge durante el año, un ingreso mayor a $112,000 salta al tramo de Parte B de $670.00. No hay tramo gradual.',
+      source: 'Fuente: Primas y deducibles de Medicare 2027, Partes A y B, de CMS (hoja informativa, 17 de noviembre de 2026). Los umbrales usan el MAGI de 2025.',
+      discLabel: 'Estimaciones según la hoja informativa de CMS de primas y deducibles de Medicare 2027, Partes A y B (17 de noviembre de 2026). El Seguro Social determina el monto oficial. Consulta Medicare.gov o 1-800-MEDICARE.',
+      errLabel: 'Por favor ingresa tu MAGI anual de 2025.'
+    }
   }
 };
 
@@ -915,39 +1015,35 @@ var COPY = {
     hasIRMAA: 'Your estimated monthly Medicare costs:',
     stdPartB: 'Standard Part B premium',
     partBIrmaa: 'Part B IRMAA surcharge',
-    partBTotal: 'Part B total',
     partDLabel: 'Part D IRMAA surcharge',
+    partBTotal: 'Part B total',
     partDPlan: 'Part D plan premium',
     totalLabel: 'Estimated monthly total',
     noteLabel: 'Part D IRMAA is added on top of your drug plan’s own premium. Enter that premium above for a fuller total. Part A is separate and usually premium-free.',
     appealLabel: 'If your income dropped (retirement, divorce, death of a spouse), you can ask Social Security to use current income — Form SSA-44.',
-    discLabel: 'Estimates from CMS 2026 figures (publication 11579). Social Security determines the official amount. Contact Medicare.gov or 1-800-MEDICARE for official information.',
     ctaLabel: 'Paying IRMAA? A licensed broker can check whether you may qualify to ask Social Security for a lower IRMAA and compare 2027 plans, including Part B giveback options, at no cost.',
     formLabel: 'Get my free IRMAA & plan check ↓',
     callLabel: 'Call 1-800-380-6821',
     waLabel: 'WhatsApp us',
-    errLabel: 'Please enter your 2024 annual MAGI.',
     perMonth: '/month',
     appealHref: '/medicare-irmaa-penalties#how-to-appeal',
     appealLink: 'How to appeal IRMAA →'
   },
   es: {
-    noIRMAA: 'Buenas noticias — con este ingreso, no paga el recargo IRMAA.',
-    hasIRMAA: 'Sus costos mensuales estimados de Medicare:',
+    noIRMAA: 'Buenas noticias — con este ingreso, no pagas el recargo IRMAA.',
+    hasIRMAA: 'Tus costos mensuales estimados de Medicare:',
     stdPartB: 'Prima estándar de Parte B',
     partBIrmaa: 'Recargo IRMAA de Parte B',
-    partBTotal: 'Total Parte B',
     partDLabel: 'Recargo IRMAA de Parte D',
+    partBTotal: 'Total Parte B',
     partDPlan: 'Prima del plan Parte D',
     totalLabel: 'Total mensual estimado',
-    noteLabel: 'El IRMAA de Parte D se suma a la prima de su plan de medicamentos. Ingrese esa prima arriba para un total más completo. La Parte A es aparte y normalmente no tiene prima.',
-    appealLabel: 'Si su ingreso bajó (jubilación, divorcio, fallecimiento del cónyuge), puede pedir a Social Security que use el ingreso actual — Formulario SSA-44.',
-    discLabel: 'Estimaciones según cifras CMS 2026 (publicación 11579). Social Security determina el monto oficial. Consulte Medicare.gov o 1-800-MEDICARE.',
-    ctaLabel: '¿Paga IRMAA? Un corredor licenciado puede revisar si usted podría calificar para pedirle al Seguro Social un IRMAA más bajo y comparar planes 2027, incluidas opciones con reembolso de la Parte B (Part B giveback), sin costo.',
+    noteLabel: 'El IRMAA de Parte D se suma a la prima de tu plan de medicamentos. Ingresa esa prima arriba para un total más completo. La Parte A es aparte y normalmente no tiene prima.',
+    appealLabel: 'Si tu ingreso bajó (jubilación, divorcio, fallecimiento del cónyuge), puedes pedir a Social Security que use el ingreso actual — Formulario SSA-44.',
+    ctaLabel: '¿Pagas IRMAA? Un corredor licenciado puede revisar si podrías calificar para pedirle al Seguro Social un IRMAA más bajo y comparar planes 2027, incluidas opciones con reembolso de la Parte B (Part B giveback), sin costo.',
     formLabel: 'Quiero mi revisión gratis ↓',
     callLabel: 'Llame al 1-800-380-6821',
     waLabel: 'Escríbanos por WhatsApp',
-    errLabel: 'Por favor ingrese su MAGI anual de 2024.',
     perMonth: '/mes',
     appealHref: '/es/irmaa-penalidades-medicare/#how-to-appeal',
     appealLink: 'Cómo apelar IRMAA →'
@@ -962,33 +1058,55 @@ function setFiling(type) {
   document.getElementById('mfs-note').style.display = type === 'mfs' ? 'block' : 'none';
 }
 
-function applyLang(lang) {
+function applyUI() {
+  var lang = currentLang;
   var u = UI[lang];
+  var y = YEAR_UI[currentYear][lang];
+  var meta = PAGE_META[lang];
   document.documentElement.lang = lang;
+  document.title = meta.title;
+  var desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', meta.description);
   document.getElementById('hero-title').textContent = u.heroTitle;
-  document.getElementById('hero-sub').textContent = u.heroSub;
+  document.getElementById('hero-sub').textContent = y.heroSub;
+  document.getElementById('hero-tag').textContent = y.heroTag;
   var link = document.getElementById('hero-link');
   link.textContent = u.heroLink;
   link.setAttribute('href', u.heroHref);
-  document.getElementById('income-note').innerHTML = u.incomeNote;
-  document.getElementById('lbl-income').textContent = u.lblIncome;
+  document.getElementById('income-note').innerHTML = y.incomeNote;
+  document.getElementById('lbl-year').textContent = u.lblYear;
+  document.getElementById('lbl-income').textContent = y.lblIncome;
   document.getElementById('lbl-filing').textContent = u.lblFiling;
   document.getElementById('lbl-single').textContent = u.lblSingle;
   document.getElementById('lbl-joint').textContent = u.lblJoint;
   document.getElementById('lbl-mfs').textContent = u.lblMfs;
-  document.getElementById('mfs-note').textContent = u.mfsNote;
+  document.getElementById('mfs-note').textContent = y.mfsNote;
   document.getElementById('lbl-partd').textContent = u.lblPartd;
   document.getElementById('btn-calc').textContent = u.btnCalc;
   var src = document.getElementById('calc-source');
-  if (src) src.textContent = u.source;
+  if (src) src.textContent = y.source;
+  document.getElementById('btn-year-2026').classList.toggle('active', currentYear === 2026);
+  document.getElementById('btn-year-2027').classList.toggle('active', currentYear === 2027);
 }
 
 function setLang(lang) {
   currentLang = lang;
   document.getElementById('btn-en').classList.toggle('active', lang === 'en');
   document.getElementById('btn-es').classList.toggle('active', lang === 'es');
-  applyLang(lang);
+  applyUI();
   document.getElementById('result-wrap').style.display = 'none';
+}
+
+function setYear(year) {
+  currentYear = year;
+  applyUI();
+  var incomeEl = document.getElementById('input-income');
+  var resultEl = document.getElementById('result-wrap');
+  if (resultEl && resultEl.style.display !== 'none' && incomeEl && (incomeEl.value || '').trim()) {
+    calculate();
+  } else if (resultEl) {
+    resultEl.style.display = 'none';
+  }
 }
 
 function fmt(n) {
@@ -1007,12 +1125,15 @@ function calculate() {
   var partDEl  = document.getElementById('input-partd');
   var resultEl = document.getElementById('result-wrap');
   var c = COPY[currentLang];
+  var y = YEAR_UI[currentYear][currentLang];
+  var rates = RATES[currentYear];
+  var standardPartB = rates.standardPartB;
 
   var raw = (incomeEl.value || '').trim().replace(/,/g, '');
   var income = parseFloat(raw);
   if (raw === '' || isNaN(income) || income < 0) {
     incomeEl.style.borderColor = '#e5148c';
-    resultEl.innerHTML = '<p style="color:#e5148c;font-weight:600;margin-bottom:8px">' + c.errLabel + '</p>';
+    resultEl.innerHTML = '<p style="color:#e5148c;font-weight:600;margin-bottom:8px">' + y.errLabel + '</p>';
     resultEl.style.display = 'block';
     return;
   }
@@ -1020,13 +1141,13 @@ function calculate() {
 
   var partDPremium = parseFloat(partDEl.value) || 0;
   if (partDPremium < 0) partDPremium = 0;
-  var brackets = BRACKETS[currentFiling];
+  var brackets = rates.brackets[currentFiling];
   var bracket = brackets[brackets.length - 1];
   for (var i = 0; i < brackets.length; i++) {
     if (income <= brackets[i].max) { bracket = brackets[i]; break; }
   }
 
-  var totalPartB = STANDARD_PART_B + bracket.partB;
+  var totalPartB = standardPartB + bracket.partB;
   var totalPartD = partDPremium + bracket.partD;
   var total = totalPartB + totalPartD;
 
@@ -1035,7 +1156,7 @@ function calculate() {
     html += '<div style="background:#e7f6ef;border:1.5px solid #0f8a5f;border-radius:12px;padding:18px;margin-bottom:16px;text-align:center">';
     html += '<div style="font-size:22px;margin-bottom:6px">✅</div>';
     html += '<div style="font-weight:700;color:#0f8a5f;font-size:16px">' + c.noIRMAA + '</div>';
-    html += '<div style="color:#3a2f47;font-size:17px;margin-top:8px">' + c.stdPartB + ': ' + fmt(STANDARD_PART_B) + c.perMonth + '</div>';
+    html += '<div style="color:#3a2f47;font-size:17px;margin-top:8px">' + c.stdPartB + ': ' + fmt(standardPartB) + c.perMonth + '</div>';
     if (partDPremium > 0) {
       html += '<div style="color:#3a2f47;font-size:17px;margin-top:4px">' + c.partDPlan + ': ' + fmt(partDPremium) + c.perMonth + '</div>';
     }
@@ -1043,7 +1164,7 @@ function calculate() {
   } else {
     html += '<div style="background:#f4eefa;border:1.5px solid #452068;border-radius:12px;padding:18px;margin-bottom:16px">';
     html += '<div style="font-weight:700;color:#452068;margin-bottom:8px;font-size:16px">' + c.hasIRMAA + '</div>';
-    html += row(c.stdPartB, fmt(STANDARD_PART_B));
+    html += row(c.stdPartB, fmt(standardPartB));
     html += row(c.partBIrmaa, '+' + fmt(bracket.partB));
     html += row(c.partBTotal, fmt(totalPartB));
     html += row(c.partDLabel, '+' + fmt(bracket.partD));
@@ -1062,15 +1183,14 @@ function calculate() {
   html += '<a href="tel:18003806821" style="display:block;background:#452068;color:#fff;padding:13px;border-radius:10px;font-weight:700;text-decoration:none;margin-bottom:10px">' + c.callLabel + '</a>';
   html += '<a href="https://wa.me/13054646888" onclick="gtag(\'event\',\'whatsapp_click\',{\'page\':window.location.pathname})" style="display:block;background:#25d366;color:#fff;padding:13px;border-radius:10px;font-weight:700;text-decoration:none">' + c.waLabel + '</a>';
   html += '</div>';
-  html += '<p style="font-size:14.5px;color:#5a5068;margin-top:14px;line-height:1.6">' + c.discLabel + '</p>';
+  html += '<p style="font-size:14.5px;color:#5a5068;margin-top:14px;line-height:1.6">' + y.discLabel + '</p>';
 
   resultEl.innerHTML = html;
   resultEl.style.display = 'block';
   resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-  gtag('event', 'irmaa_calculated', { income: income, filing: currentFiling });
+  gtag('event', 'irmaa_calculated', { income: income, filing: currentFiling, year: currentYear });
 }
-// ─────────────────────────────────────────────────────────────────────────────
 </script>
 
 <script>
